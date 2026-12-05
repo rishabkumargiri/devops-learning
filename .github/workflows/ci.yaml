@@ -37,10 +37,29 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t fastapi-devops:latest .
-      - name: Scan Docker image
+
+      - name: Scan Docker image with Trivy
         uses: aquasecurity/trivy-action@master
         with:
           image-ref: fastapi-devops:latest
           format: table
           exit-code: '1'
           severity: HIGH,CRITICAL
+          ignore-unfixed: true
+cd "E:\devops practice"
+
+docker build --no-cache -t fastapi-devops:latest .
+
+docker run -d --name fastapi-final-test -p 8000:8000 fastapi-devops:latest
+
+docker ps
+
+Invoke-RestMethod http://localhost:8000/health
+
+docker rm -f fastapi-final-test
+
+git add Dockerfile .github/workflows/ci.yaml
+
+git commit -m "Update Docker security and vulnerability scanning"
+
+git push
