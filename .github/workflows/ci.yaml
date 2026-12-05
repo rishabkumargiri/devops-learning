@@ -37,3 +37,10 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t fastapi-devops:latest .
+      - name: Scan Docker image
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: fastapi-devops:latest
+          format: table
+          exit-code: '1'
+          severity: HIGH,CRITICAL
